@@ -1,0 +1,87 @@
+package dao;
+
+import util.JPAUtil;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
+public class GenericDAO<T> {
+
+    private final Class<T> clazz;
+
+    public GenericDAO(Class<T> clazz) {
+        this.clazz = clazz;
+    }
+
+    public void salvar(T entidade) {
+        executarDentroTransacao(em -> em.persist(entidade));
+    }
+
+    public T atualizar(T entidade) {
+        return executarDentroTransacaoComRetorno(em -> em.merge(entidade));
+    }
+
+    public void remover(Object id) {
+        executarDentroTransacao(em -> {
+            T ref = em.getReference(clazz, id);
+            em.remove(ref);
+        });
+    }
+
+    public T buscarPorId(Object id) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            String jpql = "SELECT e FROM " + clazz.getSimpleName() + " e WHERE e.id = :id";
+            List<T> resultado = em.createQuery(jpql, clazz)
+                    .setParameter("id", id)
+                    .getResultList();
+            return resultado.isEmpty() ? null : resultado.get(0);
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<T> buscarTodos() {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            String jpql = "SELECT e FROM " + clazz.getSimpleName() + " e";
+            return em.createQuery(jpql, clazz).getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    private void executarDentroTransacao(Consumer<EntityManager> acao) {
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            acao.accept(em);
+            tx.commit();
+        } catch (RuntimeException ex) {
+            if (tx.isActive()) tx.rollback();
+            throw ex;
+        } finally {
+            em.close();
+        }
+    }
+
+    private <R> R executarDentroTransacaoComRetorno(Function<EntityManager, R> func) {
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            R result = func.apply(em);
+            tx.commit();
+            return result;
+        } catch (RuntimeException ex) {
+            if (tx.isActive()) tx.rollback();
+            throw ex;
+        } finally {
+            em.close();
+        }
+    }
+}

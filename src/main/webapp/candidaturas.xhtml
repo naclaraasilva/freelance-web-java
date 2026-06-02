@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="pt-br">
+<f:metadata>
+    <f:event type="preRenderView" listener="#{candidaturaBean.carregarCandidaturas}"/>
+</f:metadata>
+<h:head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>uniFreelance - Candidaturas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#ecedf6","error":"#ff6e84","background":"#0b0e14","surface-container-low":"#10131a","on-surface":"#ecedf6","outline-variant":"#45484f","secondary":"#ff68a7","surface":"#0b0e14","on-primary":"#46007d","surface-variant":"#22262f","primary-dim":"#9c42f4","surface-container":"#161a21","primary":"#ca98ff","error-container":"#a70138","tertiary-dim":"#00e6e6","surface-container-highest":"#22262f","error-dim":"#d73357","primary-container":"#c185ff","on-secondary":"#460024","on-surface-variant":"#a9abb3","surface-container-lowest":"#000000","surface-bright":"#282c36","on-error":"#490013","outline":"#73757d","on-primary-fixed":"#000000","surface-container-high":"#1c2028"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"],"label":["Inter"]}}}}
+    </script>
+    <style>
+        body{background-color:#0b0e14;color:#ecedf6;font-family:'Inter',sans-serif;}
+        .glass-panel{background:rgba(40,44,54,0.4);backdrop-filter:blur(20px);border:1px solid rgba(69,72,79,0.15);}
+        .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .jsf-error{background:rgba(167,1,56,0.2);border:1px solid #ff6e84;color:#ff6e84;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;}
+        .jsf-info{background:rgba(0,150,80,0.15);border:1px solid #00e6a0;color:#00e6a0;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;}
+        input,textarea,select{color:#ecedf6 !important;} button{border:none;}
+        select option{background:#1c2028;color:#ecedf6;}
+    </style>
+</h:head>
+<h:body class="min-h-screen flex flex-col">
+<f:metadata>
+    <f:viewAction action="#{candidaturaBean.voltarLista}" onPostback="false" />
+</f:metadata>
+
+<nav class="fixed top-0 w-full z-50 bg-[#0b0e14]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="flex justify-between items-center px-10 py-4 max-w-[1920px] mx-auto">
+        <span class="text-2xl font-bold bg-gradient-to-r from-[#ca98ff] to-[#ff68a7] bg-clip-text text-transparent font-['Plus_Jakarta_Sans'] tracking-tight">uniFreelance</span>
+        <div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+            <a class="text-[#a9abb3] hover:text-white transition-colors" href="index.xhtml">Home</a>
+            <h:link outcome="usuarios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Usuários</h:link>
+            <h:link outcome="anuncios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Anúncios</h:link>
+            <h:link outcome="candidaturas" styleClass="text-[#ca98ff] border-b-2 border-[#ca98ff] pb-1 font-bold">Candidaturas</h:link>
+            <h:link outcome="avaliacoes" styleClass="text-[#a9abb3] hover:text-white transition-colors">Avaliações</h:link>
+            <h:link outcome="habilidades" styleClass="text-[#a9abb3] hover:text-white transition-colors">Habilidades</h:link>
+            <h:link outcome="dashboard" styleClass="text-[#a9abb3] hover:text-white transition-colors">Dashboard</h:link>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow pt-32 px-10 pb-20 max-w-[1920px] mx-auto w-full">
+    <h:form id="mainForm">
+        <div class="flex border-b border-outline-variant/30 mb-8 gap-4 font-['Plus_Jakarta_Sans']">
+            <h:commandLink action="#{candidaturaBean.setAbaAtiva('lista')}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{candidaturaBean.abaAtiva == 'lista' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">list_alt</span> Lista de Candidaturas
+            </h:commandLink>
+            <h:commandLink action="#{candidaturaBean.novaCandidatura}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{candidaturaBean.abaAtiva == 'cadastro' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">add_box</span> Novo / Editar Cadastro
+            </h:commandLink>
+        </div>
+
+        <h:messages globalOnly="true" errorClass="jsf-error" infoClass="jsf-info" layout="list" id="globalMessages"/>
+
+    <h:panelGroup rendered="#{candidaturaBean.abaAtiva == 'lista'}" layout="block" styleClass="space-y-6">
+
+        <div class="glass-panel p-5 rounded-xl grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">Candidato (Nome)</label>
+                <h:inputText value="#{candidaturaBean.filtroCandidato}" placeholder="Buscar por candidato..." styleClass="w-full bg-surface-container-highest border-none rounded-lg p-3 text-sm text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"/>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2">Anúncio (Título)</label>
+                <h:inputText value="#{candidaturaBean.filtroAnuncio}" placeholder="Buscar por anúncio..." styleClass="w-full bg-surface-container-highest border-none rounded-lg p-3 text-sm text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"/>
+            </div>
+            <div class="flex gap-2">
+                <h:commandLink action="#{candidaturaBean.pesquisar}" styleClass="flex-1 py-3 bg-surface-container-high hover:bg-surface-bright text-primary text-center font-semibold rounded-lg transition-all border border-outline-variant/20 inline-flex items-center justify-center gap-1">
+                    <f:ajax execute="@form" render="mainForm"/>
+                    <span class="material-symbols-outlined text-md">search</span> Filtrar
+                </h:commandLink>
+                <h:commandLink action="#{candidaturaBean.limparFiltro}" styleClass="py-3 px-4 bg-surface-container-highest hover:bg-surface-bright text-on-surface-variant text-center rounded-lg transition-all inline-flex items-center justify-center">
+                    <f:ajax render="mainForm"/>
+                    <span class="material-symbols-outlined text-md">restart_alt</span>
+                </h:commandLink>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-xl overflow-hidden border border-outline-variant/10 shadow-2xl">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high/50 text-on-surface-variant text-xs uppercase tracking-widest font-bold">
+                    <tr>
+                        <th class="px-6 py-5">ID</th>
+                        <th class="px-6 py-5">Usuário (Candidato)</th>
+                        <th class="px-6 py-5">Anúncio Vinculado</th>
+                        <th class="px-6 py-5">Status / Situação</th>
+                        <th class="px-6 py-5 text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    <ui:fragment rendered="#{empty candidaturaBean.candidaturas}">
+                        <tr><td colspan="5" class="px-6 py-10 text-center text-on-surface-variant">Nenhuma candidatura encontrada para os critérios informados.</td></tr>
+                    </ui:fragment>
+                    <ui:repeat value="#{candidaturaBean.candidaturas}" var="c">
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="px-6 py-5 text-on-surface-variant font-mono">#<h:outputText value="#{c.id}"/></td>
+                            <td class="px-6 py-5 font-medium"><h:outputText value="#{c.usuario.nome}"/></td>
+                            <td class="px-6 py-5 text-on-surface-variant max-w-xs truncate"><h:outputText value="#{c.anuncio.titulo}"/></td>
+                            <td class="px-6 py-5">
+                                <h:outputText value="#{c.status.descricao}" styleClass="px-3 py-1 rounded-full text-xs font-medium #{c.status.name() == 'PENDENTE' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : (c.status.name() == 'APROVADA' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : (c.status.name() == 'CONCLUIDA' ? 'bg-primary/10 text-primary border border-primary/20' : 'bg-error/10 text-error border border-error/20'))}"/>
+                            </td>
+                            <td class="px-6 py-5 text-right">
+                                <div class="inline-flex justify-end gap-2">
+                                    <h:commandLink title="Visualizar Detalhes" action="#{candidaturaBean.visualizar(c)}" styleClass="p-2 text-[#00e6e6] hover:bg-[#00e6e6]/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+                                        <f:ajax render="mainForm" />
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                    </h:commandLink>
+                                    <h:commandLink title="Editar" action="#{candidaturaBean.editar(c)}" styleClass="p-2 text-primary hover:bg-primary/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+                                        <f:ajax render="mainForm" />
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </h:commandLink>
+                                </div>
+                            </td>
+                        </tr>
+                    </ui:repeat>
+                </tbody>
+            </table>
+            
+            <div class="bg-surface-container-low/80 px-6 py-4 border-t border-white/5 flex items-center justify-between">
+                <span class="text-sm text-on-surface-variant font-medium">
+                    Página <span class="text-on-surface">#{candidaturaBean.paginaAtual}</span> de <span class="text-on-surface">#{candidaturaBean.totalPaginas == 0 ? 1 : candidaturaBean.totalPaginas}</span>
+                </span>
+                <div class="inline-flex gap-2">
+                    <h:commandLink action="#{candidaturaBean.paginaAnterior}" disabled="#{candidaturaBean.paginaAtual == 1}" styleClass="px-4 py-2 bg-surface-container-highest hover:bg-surface-bright rounded-lg text-sm font-semibold transition-all select-none disabled:opacity-30 disabled:pointer-events-none inline-flex items-center gap-1">
+                        <f:ajax render="mainForm"/>
+                        <span class="material-symbols-outlined text-sm">chevron_left</span> Anterior
+                    </h:commandLink>
+                    <h:commandLink action="#{candidaturaBean.proximaPagina}" disabled="#{candidaturaBean.paginaAtual >= candidaturaBean.totalPaginas}" styleClass="px-4 py-2 bg-surface-container-highest hover:bg-surface-bright rounded-lg text-sm font-semibold transition-all select-none disabled:opacity-30 disabled:pointer-events-none inline-flex items-center gap-1">
+                        <f:ajax render="mainForm"/>
+                        Próxima <span class="material-symbols-outlined text-sm">chevron_right</span>
+                    </h:commandLink>
+                </div>
+            </div>
+        </div>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{candidaturaBean.abaAtiva == 'cadastro'}" layout="block" styleClass="max-w-3xl mx-auto space-y-4">
+
+        <div class="glass-panel p-8 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-extrabold mb-6 tracking-tighter">#{candidaturaBean.candidatura.id != null ? 'Atualizar Proposta' : 'Nova Candidatura'}</h2>
+            <h:inputHidden value="#{candidaturaBean.candidatura.id}" rendered="#{candidaturaBean.candidatura.id != null}"/>
+            
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Usuário (Candidato) *</label>
+                    <h:selectOneMenu id="usuario" value="#{candidaturaBean.candidatura.usuario}" required="true" requiredMessage="Selecione um usuário" converter="usuarioConverter" styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all">
+                        <f:selectItem itemLabel="-- Selecione --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{candidaturaBean.usuarios}" var="u" itemLabel="#{u.nome}" itemValue="#{u}"/>
+                    </h:selectOneMenu>
+                    <h:message for="usuario" styleClass="text-xs text-error mt-1 block"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Anúncio Escolhido *</label>
+                    <h:selectOneMenu id="anuncio" value="#{candidaturaBean.candidatura.anuncio}" required="true" requiredMessage="Selecione um anúncio" converter="anuncioConverter" styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all">
+                        <f:selectItem itemLabel="-- Selecione --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{candidaturaBean.anuncios}" var="an" itemLabel="#{an.titulo}" itemValue="#{an}"/>
+                    </h:selectOneMenu>
+                    <h:message for="anuncio" styleClass="text-xs text-error mt-1 block"/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Mensagem de Apresentação</label>
+                    <h:inputTextarea id="mensagem" value="#{candidaturaBean.candidatura.mensagem}" rows="5" styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all resize-none" placeholder="Escreva as motivações e qualificações para a vaga..."/>
+                    <h:message for="mensagem" styleClass="text-xs text-error mt-1 block"/>
+                </div>
+                <div class="pt-4">
+                    <h:commandButton value="Confirmar e Salvar" action="#{candidaturaBean.salvar}" styleClass="w-full py-4 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold rounded-full hover:shadow-[0_0_20px_rgba(202,152,255,0.4)] transition-all cursor-pointer">
+                        <f:ajax execute="@form" render="mainForm"/>
+                    </h:commandButton>
+                </div>
+            </div>
+        </div>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{candidaturaBean.abaAtiva == 'visualizar'}" layout="block" styleClass="max-w-3xl mx-auto space-y-4">
+        <div class="flex justify-start">
+            <h:commandLink action="#{candidaturaBean.setAbaAtiva('lista')}" styleClass="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-bright text-primary font-semibold rounded-lg transition-all border border-outline-variant/10">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">arrow_back</span> Voltar para a lista
+            </h:commandLink>
+        </div>
+
+        <div class="glass-panel p-8 rounded-xl shadow-2xl relative overflow-hidden">
+            <div class="mb-6 border-b border-white/5 pb-6">
+                <span class="text-xs font-mono text-on-surface-variant uppercase tracking-widest block">Inscrição Protocolo ##{candidaturaBean.candidatura.id}</span>
+                <h2 class="text-3xl font-black text-on-background mt-1">Dados Resumidos da Candidatura</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">Candidato Associado</span>
+                    <span class="text-md font-bold text-on-surface"><h:outputText value="#{candidaturaBean.candidatura.usuario.nome}"/></span>
+                </div>
+                <div class="bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">E-mail de Contato</span>
+                    <span class="font-mono text-sm text-secondary-dim"><h:outputText value="#{candidaturaBean.candidatura.usuario.email}"/></span>
+                </div>
+                <div class="md:col-span-2 bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">Anúncio de Referência</span>
+                    <span class="text-md font-medium text-primary-container"><h:outputText value="#{candidaturaBean.candidatura.anuncio.titulo}"/></span>
+                </div>
+                <div class="md:col-span-2 bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">Situação Atual da Análise</span>
+                    <span class="inline-block mt-1 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider #{candidaturaBean.candidatura.status.name() == 'PENDENTE' ? 'bg-amber-500/20 text-amber-400' : (candidaturaBean.candidatura.status.name() == 'APROVADA' ? 'bg-green-500/20 text-green-400' : (candidaturaBean.candidatura.status.name() == 'CONCLUIDA' ? 'bg-primary/20 text-primary' : 'bg-error/20 text-error'))}">
+                        <h:outputText value="#{candidaturaBean.candidatura.status.descricao}"/>
+                    </span>
+                </div>
+                <div class="md:col-span-2 bg-surface-container-low/40 p-5 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-2 font-semibold">Carta de Apresentação / Mensagem</span>
+                    <p class="text-on-surface-variant text-sm leading-relaxed whitespace-pre-wrap"><h:outputText value="#{candidaturaBean.candidatura.mensagem != null and candidaturaBean.candidatura.mensagem != '' ? candidaturaBean.candidatura.mensagem : 'Nenhuma mensagem complementar informada.'}"/></p>
+                </div>
+            </div>
+
+            <h:panelGroup rendered="#{candidaturaBean.statusEditavel}" layout="block" styleClass="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row gap-4">
+                <h:commandLink action="#{candidaturaBean.aprovarCandidatura}" styleClass="flex-1 py-4 bg-[#00e6e6] text-[#000000] text-center font-bold rounded-xl hover:shadow-[0_0_25px_rgba(0,230,230,0.3)] transition-all inline-flex items-center justify-center gap-2">
+                    <f:ajax render="mainForm" />
+                    <span class="material-symbols-outlined">check_circle</span> Aprovar Candidatura
+                </h:commandLink>
+                <h:commandLink action="#{candidaturaBean.recusarCandidatura}" styleClass="flex-1 py-4 bg-error text-on-background text-center font-bold rounded-xl hover:shadow-[0_0_25px_rgba(255,110,132,0.3)] transition-all inline-flex items-center justify-center gap-2">
+                    <f:ajax render="mainForm" />
+                    <span class="material-symbols-outlined">cancel</span> Recusar Candidatura
+                </h:commandLink>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{candidaturaBean.statusAprovada}" layout="block" styleClass="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row gap-4">
+                <h:commandLink action="#{candidaturaBean.concluirCandidatura}" styleClass="flex-1 py-4 bg-primary text-on-primary-fixed text-center font-bold rounded-xl hover:shadow-[0_0_25px_rgba(202,152,255,0.3)] transition-all inline-flex items-center justify-center gap-2">
+                    <f:ajax render="mainForm" />
+                    <span class="material-symbols-outlined">done_all</span> Marcar como concluído
+                </h:commandLink>
+            </h:panelGroup>
+        </div>
+    </h:panelGroup>
+    </h:form>
+</main>
+
+<footer class="w-full py-8 px-10 bg-[#000000] border-t border-white/5 flex justify-between items-center mt-auto">
+    <span class="text-lg font-bold text-[#ca98ff] font-['Inter']">uniFreelance</span>
+    <span class="text-[#a9abb3] font-['Inter'] text-sm">© 2026 uniFreelance</span>
+</footer>
+</h:body>
+</html>

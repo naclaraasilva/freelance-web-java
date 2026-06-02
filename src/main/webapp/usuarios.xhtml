@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="pt-br">
+<h:head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>uniFreelance - Usuários</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode:"class",
+            theme:{extend:{colors:{"on-background":"#ecedf6","error":"#ff6e84","background":"#0b0e14","surface-container-low":"#10131a","on-surface":"#ecedf6","outline-variant":"#45484f","secondary-dim":"#e10080","primary-fixed-dim":"#b772ff","primary-fixed":"#c185ff","surface-container-high":"#1c2028","secondary":"#ff68a7","surface":"#0b0e14","on-primary":"#46007d","tertiary":"#c1fffe","surface-variant":"#22262f","primary-dim":"#9c42f4","surface-container":"#161a21","primary":"#ca98ff","error-container":"#a70138","tertiary-dim":"#00e6e6","surface-dim":"#0b0e14","surface-container-highest":"#22262f","error-dim":"#d73357","primary-container":"#c185ff","on-secondary":"#460024","on-surface-variant":"#a9abb3","surface-container-lowest":"#000000","on-secondary-container":"#fff5f6","surface-bright":"#282c36","on-error":"#490013","outline":"#73757d","on-primary-fixed":"#000000","tertiary-container":"#00ffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"],"label":["Inter"]}}}
+        };
+    </script>
+    <style>
+        body{background-color:#0b0e14;color:#ecedf6;font-family:'Inter',sans-serif;}
+        .glass-panel{background:rgba(40,44,54,0.4);backdrop-filter:blur(20px);border:1px solid rgba(69,72,79,0.15);}
+        .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align: middle;}
+        .jsf-error{background:rgba(167,1,56,0.2);border:1px solid #ff6e84;color:#ff6e84;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;list-style: none;}
+        .jsf-info{background:rgba(0,150,80,0.15);border:1px solid #00e6a0;color:#00e6a0;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;list-style: none;}
+        input,textarea,select{color:#ecedf6 !important;}
+        button[type=submit],button[type=button]{border:none;}
+        select option{background: #1c2028; color: #ecedf6;}
+    </style>
+</h:head>
+<h:body class="min-h-screen flex flex-col">
+<f:metadata>
+    <f:viewAction action="#{usuarioBean.setAbaAtiva('lista')}" onPostback="false" />
+</f:metadata>
+
+<nav class="fixed top-0 w-full z-50 bg-[#0b0e14]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="flex justify-between items-center px-10 py-4 max-w-[1920px] mx-auto">
+        <span class="text-2xl font-bold bg-gradient-to-r from-[#ca98ff] to-[#ff68a7] bg-clip-text text-transparent font-['Plus_Jakarta_Sans'] tracking-tight">uniFreelance</span>
+        <div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+            <a class="text-[#a9abb3] hover:text-white transition-colors" href="index.xhtml">Home</a>
+            <h:link outcome="usuarios" styleClass="text-[#ca98ff] border-b-2 border-[#ca98ff] pb-1 font-bold">Usuários</h:link>
+            <h:link outcome="anuncios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Anúncios</h:link>
+            <h:link outcome="candidaturas" styleClass="text-[#a9abb3] hover:text-white transition-colors">Candidaturas</h:link>
+            <h:link outcome="avaliacoes" styleClass="text-[#a9abb3] hover:text-white transition-colors">Avaliações</h:link>
+            <h:link outcome="habilidades" styleClass="text-[#a9abb3] hover:text-white transition-colors">Habilidades</h:link>
+            <h:link outcome="dashboard" styleClass="text-[#a9abb3] hover:text-white transition-colors">Dashboard</h:link>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow pt-32 pb-20 px-12 max-w-[1920px] mx-auto w-full">
+    <h:form id="mainForm">
+        
+        <div class="flex border-b border-outline-variant/30 mb-8 gap-4 font-['Plus_Jakarta_Sans']">
+            <h:commandLink action="#{usuarioBean.setAbaAtiva('lista')}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{usuarioBean.abaAtiva == 'lista' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">group</span> Lista de Usuários
+            </h:commandLink>
+            <h:commandLink action="#{usuarioBean.novoUsuario}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{usuarioBean.abaAtiva == 'cadastro' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">person_add</span> Novo / Editar Usuário
+            </h:commandLink>
+        </div>
+
+        <h:messages globalOnly="true" errorClass="jsf-error" infoClass="jsf-info" layout="list" id="globalMessages"/>
+
+        <h:panelGroup rendered="#{usuarioBean.abaAtiva == 'cadastro'}" layout="block" class="max-w-3xl mx-auto">
+            <div class="glass-panel p-8 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-extrabold mb-6 tracking-tighter">Dados de Perfil do Usuário</h2>
+                
+                <h:inputHidden value="#{usuarioBean.usuario.id}" rendered="#{usuarioBean.usuario.id != null}"/>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Nome Completo *</label>
+                        <h:inputText id="nome" value="#{usuarioBean.usuario.nome}" required="true" requiredMessage="Nome é obrigatório"
+                            styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"
+                            placeholder="Ex: João Silva"/>
+                        <h:message for="nome" styleClass="text-xs text-error mt-1 block"/>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Email Corporativo *</label>
+                        <h:inputText id="email" value="#{usuarioBean.usuario.email}" required="true" requiredMessage="Email é obrigatório"
+                            styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"
+                            placeholder="joao@exemplo.com"/>
+                        <h:message for="email" styleClass="text-xs text-error mt-1 block"/>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Senha de Acesso *</label>
+                            <h:inputSecret id="senha" value="#{usuarioBean.usuario.senha}" required="true" requiredMessage="Senha é obrigatória" redisplay="true"
+                                styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"
+                                placeholder="••••••••"/>
+                            <h:message for="senha" styleClass="text-xs text-error mt-1 block"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Telefone de Contato</label>
+                            <h:inputText value="#{usuarioBean.usuario.telefone}"
+                                styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"
+                                placeholder="(11) 99999-9999"/>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Biografia Profissional (Bio)</label>
+                        <h:inputTextarea value="#{usuarioBean.usuario.bio}" rows="4"
+                            styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all resize-none"
+                            placeholder="Breve descrição do perfil e competências..."/>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Status Cadastral</label>
+                        <h:selectOneMenu value="#{usuarioBean.usuario.ativo}"
+                            styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all">
+                            <f:selectItem itemLabel="Ativo (Permite criar anúncios)" itemValue="true"/>
+                            <f:selectItem itemLabel="Inativo (Bloqueado no sistema)" itemValue="false"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <h:commandButton value="Salvar Usuário" action="#{usuarioBean.salvar}"
+                            styleClass="flex-1 py-4 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-headline font-bold rounded-full hover:shadow-[0_0_30px_rgba(202,152,255,0.4)] transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm" />
+                        </h:commandButton>
+                        <h:commandButton value="Limpar / Novo" action="#{usuarioBean.novoUsuario}" immediate="true"
+                            styleClass="py-4 px-6 bg-surface-container-highest border border-outline-variant/15 text-on-surface font-semibold rounded-full hover:bg-surface-bright transition-all cursor-pointer">
+                            <f:ajax render="mainForm" />
+                        </h:commandButton>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+        
+        <h:panelGroup rendered="#{usuarioBean.abaAtiva == 'visualizar'}" layout="block" class="max-w-3xl mx-auto space-y-4">
+    <div class="flex justify-start">
+        <h:commandLink action="#{usuarioBean.setAbaAtiva('lista')}" title="Voltar para a Lista"
+                       styleClass="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-bright text-primary font-semibold rounded-lg transition-all border border-outline-variant/10">
+            <f:ajax render="mainForm" />
+            <span class="material-symbols-outlined">arrow_back</span> Voltar para a listagem
+        </h:commandLink>
+    </div>
+
+    <div class="glass-panel p-8 rounded-xl shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4">
+            <h:outputText value="Ativo" rendered="#{usuarioBean.usuario.ativo}" styleClass="px-4 py-1.5 bg-[#00e6e6]/20 text-[#00e6e6] rounded-full text-xs font-bold uppercase tracking-wider"/>
+            <h:outputText value="Inativo" rendered="#{!usuarioBean.usuario.ativo}" styleClass="px-4 py-1.5 bg-error-container/20 text-error rounded-full text-xs font-bold uppercase tracking-wider"/>
+        </div>
+
+        <div class="flex items-center gap-4 mb-8 border-b border-white/5 pb-6">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-on-primary-fixed font-black text-2xl shadow-lg">
+                <h:outputText value="#{usuarioBean.usuario.nome.substring(0, usuarioBean.usuario.nome.length() >= 2 ? 2 : usuarioBean.usuario.nome.length()).toUpperCase()}"/>
+            </div>
+            <div>
+                <span class="text-xs font-mono text-on-surface-variant uppercase tracking-widest block">Código do Perfil: ##{usuarioBean.usuario.id}</span>
+                <h2 class="text-3xl font-extrabold tracking-tight text-on-background"><h:outputText value="#{usuarioBean.usuario.nome}"/></h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">Endereço de E-mail</span>
+                <span class="font-mono text-secondary-dim break-all"><h:outputText value="#{usuarioBean.usuario.email}"/></span>
+            </div>
+            <div class="bg-surface-container-low/40 p-4 rounded-xl border border-white/5">
+                <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-1 font-semibold">Telefone Comercial</span>
+                <span class="text-on-surface"><h:outputText value="#{usuarioBean.usuario.telefone != null and usuarioBean.usuario.telefone != '' ? usuarioBean.usuario.telefone : 'Não informado'}"/></span>
+            </div>
+            <div class="md:col-span-2 bg-surface-container-low/40 p-5 rounded-xl border border-white/5">
+                <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-2 font-semibold">Biografia / Resumo Profissional</span>
+                <p class="text-on-surface-variant text-sm leading-relaxed whitespace-pre-wrap"><h:outputText value="#{usuarioBean.usuario.bio != null and usuarioBean.usuario.bio != '' ? usuarioBean.usuario.bio : 'O usuário não preencheu uma biografia profissional.'}"/></p>
+            </div>
+        </div>
+    </div>
+</h:panelGroup>
+
+        <h:panelGroup rendered="#{usuarioBean.abaAtiva == 'lista'}" layout="block" class="space-y-6">
+            
+            <div class="glass-panel p-6 rounded-xl border border-outline-variant/10 shadow-lg">
+                <h3 class="text-lg font-bold mb-4 font-['Plus_Jakarta_Sans'] text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">person_search</span> Painel de Filtragem de Profissionais
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-1">Nome do Usuário</label>
+                        <h:inputText value="#{usuarioBean.filtroNome}" 
+                                     styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm"
+                                     placeholder="Filtrar por nome..."/>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-1">E-mail</label>
+                        <h:inputText value="#{usuarioBean.filtroEmail}" 
+                                     styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm"
+                                     placeholder="Filtrar por e-mail..."/>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-1">Estado (Status)</label>
+                        <h:selectOneMenu value="#{usuarioBean.filtroStatus}"
+                                         styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm">
+                            <f:selectItem itemLabel="Todos os Usuários" itemValue="TODOS"/>
+                            <f:selectItem itemLabel="Apenas Ativos (Padrão)" itemValue="ATIVO"/>
+                            <f:selectItem itemLabel="Apenas Inativos" itemValue="INATIVO"/>
+                        </h:selectOneMenu>
+                    </div>
+                    <div class="flex gap-2">
+                        <h:commandButton value="Pesquisar" action="#{usuarioBean.pesquisar}"
+                                         styleClass="flex-1 py-3 bg-primary text-on-primary-fixed text-sm font-bold rounded-lg hover:opacity-90 transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm" />
+                        </h:commandButton>
+                        <h:commandButton value="Limpar" action="#{usuarioBean.limparFiltros}"
+                                         styleClass="px-4 py-3 bg-surface-container-highest text-on-surface text-sm font-medium rounded-lg hover:bg-surface-bright transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm" />
+                        </h:commandButton>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-xl overflow-hidden shadow-2xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-high/50 text-xs font-label uppercase tracking-widest text-on-surface-variant">
+                                <th class="px-6 py-5">ID</th>
+                                <th class="px-6 py-5">Nome / Profissional</th>
+                                <th class="px-6 py-5">E-mail</th>
+                                <th class="px-6 py-5">Telefone</th>
+                                <th class="px-6 py-5">Status</th>
+                                <th class="px-6 py-5 text-right">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-outline-variant/5">
+                            <ui:fragment rendered="#{empty usuarioBean.usuariosPagina}">
+                                <tr><td colspan="6" class="px-6 py-10 text-center text-on-surface-variant">Nenhum usuário localizado para os critérios informados.</td></tr>
+                            </ui:fragment>
+                            
+                            <ui:repeat value="#{usuarioBean.usuariosPagina}" var="u">
+                                <tr class="hover:bg-primary/5 transition-colors">
+                                    <td class="px-6 py-5 text-on-surface-variant font-mono">#<h:outputText value="#{u.id}"/></td>
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">
+                                                <h:outputText value="#{u.nome.substring(0, u.nome.length() >= 2 ? 2 : u.nome.length()).toUpperCase()}"/>
+                                            </div>
+                                            <span class="font-bold text-on-surface"><h:outputText value="#{u.nome}"/></span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5 text-on-surface-variant font-mono"><h:outputText value="#{u.email}"/></td>
+                                    <td class="px-6 py-5 text-on-surface-variant"><h:outputText value="#{u.telefone != null and u.telefone != '' ? u.telefone : 'Não cadastrado'}"/></td>
+                                    <td class="px-6 py-5">
+                                        <h:outputText value="Ativo" rendered="#{u.ativo}" styleClass="px-3 py-1 bg-[#00e6e6]/20 text-[#00e6e6] rounded-full text-xs font-medium"/>
+                                        <h:outputText value="Inativo" rendered="#{!u.ativo}" styleClass="px-3 py-1 bg-error-container/20 text-error rounded-full text-xs font-medium"/>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <div class="inline-flex justify-end gap-2">
+									        <h:commandLink title="Visualizar Detalhes" action="#{usuarioBean.visualizar(u)}"
+									            styleClass="p-2 text-[#00e6e6] hover:bg-[#00e6e6]/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+									            <f:ajax render="mainForm" />
+									            <span class="material-symbols-outlined text-lg">visibility</span>
+									        </h:commandLink>
+									        
+									        <h:commandLink title="Editar" action="#{usuarioBean.editar(u)}"
+									            styleClass="p-2 text-primary hover:bg-primary/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+									            <f:ajax render="mainForm" />
+									            <span class="material-symbols-outlined text-lg">edit</span>
+									        </h:commandLink>
+									        <h:commandLink title="Desativar (Exclusão Lógica)" action="#{usuarioBean.remover(u)}"
+									            onclick="return confirm('Deseja realmente marcar o usuário #{u.nome} como INATIVO no banco?');"
+									            styleClass="p-2 text-error hover:bg-error/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+									            <f:ajax render="mainForm" />
+									            <span class="material-symbols-outlined text-lg">block</span>
+									        </h:commandLink>
+									    </div>
+                                        
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-surface-container-high/30 px-6 py-4 flex items-center justify-between border-t border-white/5">
+                    <div class="text-sm text-on-surface-variant">
+                        Página <span class="text-on-surface font-bold">#{usuarioBean.paginaAtual}</span> de <span class="text-on-surface font-bold">#{usuarioBean.totalPaginas == 0 ? 1 : usuarioBean.totalPaginas}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <h:commandButton value="Anterior" action="#{usuarioBean.paginaAnterior}"
+                                         disabled="#{usuarioBean.paginaAtual == 1}"
+                                         styleClass="px-4 py-2 bg-surface-container-highest border border-outline-variant/15 text-on-surface text-xs font-semibold rounded-lg hover:bg-surface-bright transition-all cursor-pointer disabled:opacity-30">
+                            <f:ajax render="mainForm" />
+                        </h:commandButton>
+                        <h:commandButton value="Próximo" action="#{usuarioBean.proximaPagina}"
+                                         disabled="#{usuarioBean.paginaAtual >= usuarioBean.totalPaginas}"
+                                         styleClass="px-4 py-2 bg-surface-container-highest border border-outline-variant/15 text-on-surface text-xs font-semibold rounded-lg hover:bg-surface-bright transition-all cursor-pointer disabled:opacity-30">
+                            <f:ajax render="mainForm" />
+                        </h:commandButton>
+                    </div>
+                </div>
+
+            </div>
+        </h:panelGroup>
+    </h:form>
+</main>
+
+<footer class="w-full py-8 bg-[#000000] flex justify-between items-center px-12 border-t border-[#22262f]/15">
+    <span class="font-['Inter'] text-xs uppercase tracking-widest text-[#a9abb3]">© 2026 uniFreelance</span>
+</footer>
+
+</h:body>
+</html>

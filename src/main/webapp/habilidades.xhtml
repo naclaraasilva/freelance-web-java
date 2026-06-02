@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="pt-br">
+<h:head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>uniFreelance - Habilidades</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#ecedf6","error":"#ff6e84","background":"#0b0e14","surface-container-low":"#10131a","on-surface":"#ecedf6","outline-variant":"#45484f","secondary":"#ff68a7","surface":"#0b0e14","on-primary":"#46007d","surface-variant":"#22262f","primary-dim":"#9c42f4","surface-container":"#161a21","primary":"#ca98ff","error-container":"#a70138","tertiary-dim":"#00e6e6","surface-container-highest":"#22262f","error-dim":"#d73357","primary-container":"#c185ff","on-secondary":"#460024","on-surface-variant":"#a9abb3","surface-container-lowest":"#000000","surface-bright":"#282c36","on-error":"#490013","outline":"#73757d","on-primary-fixed":"#000000","surface-container-high":"#1c2028"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"],"label":["Inter"]}}}}
+    </script>
+    <style>
+        body{background-color:#0b0e14;color:#ecedf6;font-family:'Inter',sans-serif;}
+        .glass-panel{background:rgba(40,44,54,0.4);backdrop-filter:blur(20px);border:1px solid rgba(69,72,79,0.15);}
+        .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .jsf-error{background:rgba(167,1,56,0.2);border:1px solid #ff6e84;color:#ff6e84;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;}
+        .jsf-info{background:rgba(0,150,80,0.15);border:1px solid #00e6a0;color:#00e6a0;padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:0.85rem;}
+        input,textarea,select{color:#ecedf6 !important;} button{border:none;}
+        select option{background:#1c2028;color:#ecedf6;}
+    </style>
+</h:head>
+<h:body class="min-h-screen flex flex-col">
+<f:metadata>
+    <f:viewAction action="#{habilidadeBean.voltarLista}" onPostback="false" />
+</f:metadata>
+
+<nav class="fixed top-0 w-full z-50 bg-[#0b0e14]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="flex justify-between items-center px-10 py-4 max-w-[1920px] mx-auto">
+        <span class="text-2xl font-bold bg-gradient-to-r from-[#ca98ff] to-[#ff68a7] bg-clip-text text-transparent font-['Plus_Jakarta_Sans'] tracking-tight">uniFreelance</span>
+        <div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+            <a class="text-[#a9abb3] hover:text-white transition-colors" href="index.xhtml">Home</a>
+            <h:link outcome="usuarios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Usuários</h:link>
+            <h:link outcome="anuncios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Anúncios</h:link>
+            <h:link outcome="candidaturas" styleClass="text-[#a9abb3] hover:text-white transition-colors">Candidaturas</h:link>
+            <h:link outcome="avaliacoes" styleClass="text-[#a9abb3] hover:text-white transition-colors">Avaliações</h:link>
+            <h:link outcome="habilidades" styleClass="text-[#ca98ff] border-b-2 border-[#ca98ff] pb-1 font-bold">Habilidades</h:link>
+            <a href="dashboard.xhtml" class="text-[#a9abb3] hover:text-white transition-colors">Dashboard</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow pt-32 px-10 pb-20 max-w-[1920px] mx-auto w-full">
+    <h:form id="mainForm">
+        <div class="flex border-b border-outline-variant/30 mb-8 gap-4 font-['Plus_Jakarta_Sans']">
+            <h:commandLink action="#{habilidadeBean.setAbaAtiva('lista')}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{habilidadeBean.abaAtiva == 'lista' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">list_alt</span> Lista de Habilidades
+            </h:commandLink>
+            <h:commandLink action="#{habilidadeBean.novaHabilidade}" 
+                           styleClass="py-3 px-6 text-lg font-bold transition-all flex items-center gap-2 #{habilidadeBean.abaAtiva == 'formulario' ? 'text-[#ca98ff] border-b-4 border-[#ca98ff]' : 'text-on-surface-variant hover:text-white'}">
+                <f:ajax render="mainForm" />
+                <span class="material-symbols-outlined">add_box</span> Novo / Editar Cadastro
+            </h:commandLink>
+        </div>
+
+        <h:messages globalOnly="true" errorClass="jsf-error" infoClass="jsf-info" layout="list" id="globalMessages"/>
+
+        <h:panelGroup rendered="#{habilidadeBean.abaAtiva == 'lista'}" layout="block" styleClass="space-y-6">
+
+            <div class="glass-panel p-6 rounded-xl border border-outline-variant/10 shadow-lg mb-6">
+                <h3 class="text-lg font-bold mb-4 font-['Plus_Jakarta_Sans'] text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">psychology</span> Painel de Filtragem de Habilidades
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-1">Filtrar por Nome</label>
+                        <h:inputText value="#{habilidadeBean.filtroNome}" 
+                                     styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm"
+                                     placeholder="Nome da habilidade..."/>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-1">Status da Competência</label>
+                        <h:selectOneMenu value="#{habilidadeBean.filtroSoftDelete}" 
+                                         styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm">
+                            <f:selectItem itemLabel="Apenas Ativos" itemValue="ativos"/>
+                            <f:selectItem itemLabel="Apenas Inativos" itemValue="inativos"/>
+                            <f:selectItem itemLabel="Mostrar Todos" itemValue="todos"/>
+                        </h:selectOneMenu>
+                    </div>
+                    <div class="flex gap-2">
+                        <h:commandButton value="Pesquisar" action="#{habilidadeBean.pesquisar}"
+                                         styleClass="flex-1 py-3 bg-primary text-on-primary-fixed text-sm font-bold rounded-lg hover:opacity-90 transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm"/>
+                        </h:commandButton>
+                        <h:commandButton value="Limpar" action="#{habilidadeBean.limparFiltros}" 
+                                         styleClass="px-4 py-3 bg-surface-container-highest text-on-surface text-sm font-medium rounded-lg hover:bg-surface-bright transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm"/>
+                        </h:commandButton>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-xl overflow-hidden border border-outline-variant/10 shadow-2xl">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-container-high/50 text-on-surface-variant text-xs uppercase tracking-widest font-bold">
+                        <tr>
+                            <th class="px-6 py-5">ID</th>
+                            <th class="px-6 py-5">Nome da Competência</th>
+                            <th class="px-6 py-5">Descrição Sumária</th>
+                            <th class="px-6 py-5">Status</th>
+                            <th class="px-6 py-5 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        <ui:fragment rendered="#{empty habilidadeBean.habilidades}">
+                            <tr>
+                                <td colspan="5" class="px-6 py-10 text-center text-on-surface-variant">Nenhuma habilidade localizada para os critérios informados.</td>
+                            </tr>
+                        </ui:fragment>
+                        <ui:repeat value="#{habilidadeBean.habilidades}" var="h">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-6 py-5 text-on-surface-variant font-mono">##{h.id}</td>
+                                <td class="px-6 py-5 font-bold text-primary max-w-xs truncate">#{h.nome}</td>
+                                <td class="px-6 py-5 text-on-surface-variant max-w-xs truncate">#{h.descricao}</td>
+                                <td class="px-6 py-5">
+                                    <h:outputText value="Ativo" rendered="#{h.ativo}" styleClass="px-3 py-1 bg-[#00e6e6]/20 text-[#00e6e6] rounded-full text-xs font-medium"/>
+                                    <h:outputText value="Inativo" rendered="#{!h.ativo}" styleClass="px-3 py-1 bg-error-container/20 text-error rounded-full text-xs font-medium"/>
+                                </td>
+                                <td class="px-6 py-5 text-right space-x-1 whitespace-nowrap">
+                                    <h:commandLink title="Visualizar" action="#{habilidadeBean.visualizar(h)}" styleClass="p-2 text-[#00e6e6] hover:bg-[#00e6e6]/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+                                        <f:ajax render="mainForm" />
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                    </h:commandLink>
+                                    
+                                    <h:commandLink title="Editar" action="#{habilidadeBean.editar(h)}" styleClass="p-2 text-primary hover:bg-primary/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+                                        <f:ajax render="mainForm" />
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </h:commandLink>
+                                    
+                                    <h:commandLink title="Excluir" action="#{habilidadeBean.remover(h)}" rendered="#{h.ativo}" onclick="return confirm('Deseja realmente desativar esta competência?');" styleClass="p-2 text-error hover:bg-error/20 transition-all bg-surface-container-highest rounded-lg inline-flex items-center">
+                                        <f:ajax render="mainForm" />
+                                        <span class="material-symbols-outlined text-lg">delete</span>
+                                    </h:commandLink>
+                                </td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+
+                <div class="bg-surface-container-high/30 px-6 py-4 flex items-center justify-between border-t border-white/5">
+                    <div class="text-sm text-on-surface-variant">
+                        Página <span class="text-on-surface font-bold">#{habilidadeBean.paginaAtual}</span> de <span class="text-on-surface font-bold">#{habilidadeBean.totalPaginas == 0 ? 1 : habilidadeBean.totalPaginas}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <h:commandButton value="Anterior" action="#{habilidadeBean.paginaAnterior}"
+                                         disabled="#{habilidadeBean.paginaAtual == 1}"
+                                         styleClass="px-4 py-2 bg-surface-container-highest border border-outline-variant/15 text-on-surface text-xs font-semibold rounded-lg hover:bg-surface-bright transition-all cursor-pointer disabled:opacity-30">
+                            <f:ajax render="mainForm" />
+                        </h:commandButton>
+                        <h:commandButton value="Próximo" action="#{habilidadeBean.proximaPagina}"
+                                         disabled="#{habilidadeBean.paginaAtual >= habilidadeBean.totalPaginas}"
+                                         styleClass="px-4 py-2 bg-surface-container-highest border border-outline-variant/15 text-on-surface text-xs font-semibold rounded-lg hover:bg-surface-bright transition-all cursor-pointer disabled:opacity-30">
+                            <f:ajax render="mainForm" />
+                        </h:commandButton>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{habilidadeBean.abaAtiva == 'formulario'}" layout="block" styleClass="max-w-3xl mx-auto space-y-4">
+            <div class="glass-panel p-8 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-extrabold mb-6 tracking-tighter">#{habilidadeBean.habilidade.id == null ? 'Nova Competência' : 'Alterar Competência'}</h2>
+                <h:inputHidden value="#{habilidadeBean.habilidade.id}" rendered="#{habilidadeBean.habilidade.id != null}"/>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Nome da Habilidade *</label>
+                        <h:inputText id="nome" value="#{habilidadeBean.habilidade.nome}" required="true" requiredMessage="Nome é obrigatório." styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all"/>
+                        <h:message for="nome" styleClass="text-xs text-error mt-1 block"/>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Descrição / Escopo Técnico</label>
+                        <h:inputTextarea id="desc" value="#{habilidadeBean.habilidade.descricao}" rows="5" styleClass="w-full bg-surface-container-highest border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all resize-none"/>
+                        <h:message for="desc" styleClass="text-xs text-error mt-1 block"/>
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <h:commandButton value="Salvar Registro" action="#{habilidadeBean.salvar}" styleClass="flex-1 py-4 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed font-bold rounded-full hover:shadow-[0_0_20px_rgba(202,152,255,0.4)] transition-all cursor-pointer">
+                            <f:ajax execute="@form" render="mainForm" />
+                        </h:commandButton>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{habilidadeBean.abaAtiva == 'visualizar'}" layout="block" styleClass="max-w-3xl mx-auto space-y-4">
+            <div class="flex justify-start">
+                <h:commandLink action="#{habilidadeBean.setAbaAtiva('lista')}" styleClass="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-bright text-primary font-semibold rounded-lg transition-all border border-outline-variant/10">
+                    <f:ajax render="mainForm" />
+                    <span class="material-symbols-outlined">arrow_back</span> Voltar para a lista
+                </h:commandLink>
+            </div>
+
+            <div class="glass-panel p-8 rounded-xl shadow-2xl relative overflow-hidden space-y-6">
+                <div class="absolute top-0 right-0 p-5">
+                    <h:outputText value="Ativo" rendered="#{habilidadeBean.habilidade.ativo}" styleClass="px-4 py-1.5 bg-[#00e6e6]/20 text-[#00e6e6] rounded-full text-xs font-bold uppercase"/>
+                    <h:outputText value="Inativo" rendered="#{!habilidadeBean.habilidade.ativo}" styleClass="px-4 py-1.5 bg-error-container/20 text-error rounded-full text-xs font-bold uppercase"/>
+                </div>
+
+                <div>
+                    <span class="text-xs font-mono text-on-surface-variant uppercase tracking-widest block mb-1">Identificador: ##{habilidadeBean.habilidade.id}</span>
+                    <h2 class="text-4xl font-black text-on-background tracking-tight">#{habilidadeBean.habilidade.nome}</h2>
+                </div>
+
+                <div class="bg-surface-container-low/30 p-5 rounded-xl border border-white/5">
+                    <span class="block text-xs uppercase text-on-surface-variant tracking-wider mb-2 font-semibold">Descrição Detalhada</span>
+                    <p class="text-on-surface text-sm leading-relaxed whitespace-pre-wrap">
+                        #{habilidadeBean.habilidade.descricao != null and habilidadeBean.habilidade.descricao != '' ? habilidadeBean.habilidade.descricao : 'Nenhuma descrição técnica provida para este registro.'}
+                    </p>
+                </div>
+            </div>
+        </h:panelGroup>
+
+    </h:form>
+</main>
+
+<footer class="w-full py-8 px-10 bg-[#000000] border-t border-white/5 flex justify-between items-center mt-auto">
+    <span class="text-lg font-bold text-[#ca98ff] font-['Inter']">uniFreelance</span>
+    <span class="text-[#a9abb3] font-['Inter'] text-sm">© 2026 uniFreelance</span>
+</footer>
+
+</h:body>
+</html>

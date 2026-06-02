@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="pt-br">
+<h:head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>uniFreelance - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#ecedf6","error":"#ff6e84","background":"#0b0e14","surface-container-low":"#10131a","on-surface":"#ecedf6","outline-variant":"#45484f","secondary":"#ff68a7","surface":"#0b0e14","on-primary":"#46007d","surface-variant":"#22262f","primary-dim":"#9c42f4","surface-container":"#161a21","primary":"#ca98ff","error-container":"#a70138","tertiary-dim":"#00e6e6","surface-container-highest":"#22262f","error-dim":"#d73357","primary-container":"#c185ff","on-secondary":"#460024","on-surface-variant":"#a9abb3","surface-container-lowest":"#000000","surface-bright":"#282c36","on-error":"#490013","outline":"#73757d","on-primary-fixed":"#000000","surface-container-high":"#1c2028"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"],"label":["Inter"]}}}}
+    </script>
+    <style>
+        body{background-color:#0b0e14;color:#ecedf6;font-family:'Inter',sans-serif;}
+        .glass-panel{background:rgba(40,44,54,0.4);backdrop-filter:blur(20px);border:1px solid rgba(69,72,79,0.15);}
+        .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align: middle;}
+        select option{background:#1c2028;color:#ecedf6;}
+        
+        .jasper-report-container {
+            background-color: #ecedf6;
+            color: #0b0e14;
+            border-radius: 0.75rem;
+            padding: 20px;
+            overflow-x: auto;
+        }
+    </style>
+</h:head>
+<h:body class="min-h-screen flex flex-col">
+
+<nav class="fixed top-0 w-full z-50 bg-[#0b0e14]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="flex justify-between items-center px-10 py-4 max-w-[1920px] mx-auto">
+        <span class="text-2xl font-bold bg-gradient-to-r from-[#ca98ff] to-[#ff68a7] bg-clip-text text-transparent font-['Plus_Jakarta_Sans'] tracking-tight">uniFreelance</span>
+        <div class="hidden md:flex items-center gap-8 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+            <a class="text-[#a9abb3] hover:text-white transition-colors" href="index.xhtml">Home</a>
+            <h:link outcome="usuarios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Usuários</h:link>
+            <h:link outcome="anuncios" styleClass="text-[#a9abb3] hover:text-white transition-colors">Anúncios</h:link>
+            <h:link outcome="candidaturas" styleClass="text-[#a9abb3] hover:text-white transition-colors">Candidaturas</h:link>
+            <h:link outcome="avaliacoes" styleClass="text-[#a9abb3] hover:text-white transition-colors">Avaliações</h:link>
+            <h:link outcome="habilidades" styleClass="text-[#a9abb3] hover:text-white transition-colors">Habilidades</h:link>
+            <h:link outcome="dashboard" styleClass="text-[#ca98ff] border-b-2 border-[#ca98ff] pb-1 font-bold">Dashboard</h:link>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow pt-32 px-10 pb-20 max-w-[1920px] mx-auto w-full">
+    <h:form id="mainForm">
+        <div class="glass-panel p-6 rounded-xl border border-outline-variant/10 shadow-lg mb-8 max-w-4xl mx-auto">
+            <h3 class="text-2xl font-bold mb-6 font-headline text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-3xl">insights</span> Dashboard Geral
+            </h3>
+            
+            <div class="flex flex-col md:flex-row gap-4 items-end justify-center mb-6">
+                <div class="flex-grow w-full md:w-auto">
+                    <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-2">Filtro de Tempo</label>
+                    <h:selectOneMenu value="#{dashboardBean.filtroTempo}" 
+                                     styleClass="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 text-sm">
+                        <f:selectItem itemLabel="Todo o Tempo" itemValue="todo" />
+                        <f:selectItem itemLabel="Este Mês" itemValue="mes" />
+                        <f:selectItem itemLabel="Esta Semana" itemValue="semana" />
+                        <f:ajax listener="#{dashboardBean.carregarDados}" render="reportPanel" />
+                    </h:selectOneMenu>
+                </div>
+            </div>
+            
+            <h:panelGroup id="reportPanel" layout="block" class="mt-8">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8 text-center">
+                    <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+                        <span class="block text-4xl font-black text-primary mb-2">#{dashboardBean.totalUsuarios}</span>
+                        <span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Usuários</span>
+                    </div>
+                    <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+                        <span class="block text-4xl font-black text-secondary mb-2">#{dashboardBean.totalAnuncios}</span>
+                        <span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Anúncios</span>
+                    </div>
+                    <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+                        <span class="block text-4xl font-black text-tertiary-dim mb-2">#{dashboardBean.totalCandidaturas}</span>
+                        <span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Candidaturas</span>
+                    </div>
+                    <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+                        <span class="block text-4xl font-black text-[#ca98ff] mb-2">#{dashboardBean.totalAvaliacoes}</span>
+                        <span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Avaliações</span>
+                    </div>
+                    <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/20">
+                        <span class="block text-4xl font-black text-[#ff68a7] mb-2">#{dashboardBean.totalHabilidades}</span>
+                        <span class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Habilidades</span>
+                    </div>
+                </div>
+
+                <div class="jasper-report-container shadow-2xl flex justify-center">
+                    <!-- Rendering JasperReport HTML inside this panel -->
+                    <h:outputText value="#{dashboardBean.relatorioHtml}" escape="false" />
+                </div>
+            </h:panelGroup>
+        </div>
+    </h:form>
+</main>
+
+<footer class="w-full py-8 px-10 bg-[#000000] border-t border-white/5 flex justify-between items-center mt-auto">
+    <span class="text-lg font-bold text-[#ca98ff] font-['Inter']">uniFreelance</span>
+    <span class="text-[#a9abb3] font-['Inter'] text-sm">© 2026 uniFreelance</span>
+</footer>
+</h:body>
+</html>

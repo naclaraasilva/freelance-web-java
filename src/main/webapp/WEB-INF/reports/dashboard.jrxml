@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" 
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" 
+              name="DashboardReport" pageWidth="800" pageHeight="600" columnWidth="800" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="abcdef12-3456-7890-abcd-ef1234567890">
+    <property name="ireport.zoom" value="1.0"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+    <parameter name="TOTAL_USUARIOS" class="java.lang.Long"/>
+    <parameter name="TOTAL_ANUNCIOS" class="java.lang.Long"/>
+    <parameter name="TOTAL_CANDIDATURAS" class="java.lang.Long"/>
+    <parameter name="FILTRO_TEMPO" class="java.lang.String"/>
+    
+    <field name="label" class="java.lang.String"/>
+    <field name="value" class="java.lang.Integer"/>
+    
+    <background>
+        <band height="600">
+            <rectangle>
+                <reportElement x="0" y="0" width="800" height="600" backcolor="#0B0E14" uuid="11111111-2222-3333-4444-555555555555"/>
+                <graphicElement>
+                    <pen lineWidth="0"/>
+                </graphicElement>
+            </rectangle>
+        </band>
+    </background>
+
+    <title>
+        <band height="120">
+            <staticText>
+                <reportElement x="0" y="20" width="800" height="40" forecolor="#CA98FF" uuid="22222222-3333-4444-5555-666666666666"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="28" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Relatório de Desempenho uniFreelance]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="65" width="800" height="25" forecolor="#A9ABB3" uuid="33333333-4444-5555-6666-777777777777"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="16" isItalic="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Filtro Aplicado: " + $P{FILTRO_TEMPO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    
+    <summary>
+        <band height="450">
+            <barChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="50" y="20" width="700" height="380" uuid="44444444-5555-6666-7777-888888888888"/>
+                    <chartTitle/>
+                    <chartSubtitle/>
+                    <chartLegend textColor="#ECEDF6">
+                        <font fontName="SansSerif" size="12"/>
+                    </chartLegend>
+                </chart>
+                <categoryDataset>
+                    <categorySeries>
+                        <seriesExpression><![CDATA[$F{label}]]></seriesExpression>
+                        <categoryExpression><![CDATA[$F{label}]]></categoryExpression>
+                        <valueExpression><![CDATA[$F{value}]]></valueExpression>
+                    </categorySeries>
+                </categoryDataset>
+                <barPlot isShowTickLabels="true" isShowTickMarks="true">
+                    <plot>
+                        <seriesColor seriesOrder="0" color="#CA98FF"/>
+                        <seriesColor seriesOrder="1" color="#FF68A7"/>
+                        <seriesColor seriesOrder="2" color="#00E6E6"/>
+                        <seriesColor seriesOrder="3" color="#CA98FF"/>
+                        <seriesColor seriesOrder="4" color="#FF68A7"/>
+                    </plot>
+                    <itemLabel color="#ECEDF6"/>
+                    <categoryAxisFormat>
+                        <axisFormat labelColor="#ECEDF6" tickLabelColor="#ECEDF6" axisLineColor="#45484F"/>
+                    </categoryAxisFormat>
+                    <valueAxisFormat>
+                        <axisFormat labelColor="#ECEDF6" tickLabelColor="#ECEDF6" axisLineColor="#45484F"/>
+                    </valueAxisFormat>
+                </barPlot>
+            </barChart>
+        </band>
+    </summary>
+</jasperReport>
